@@ -15148,6 +15148,66 @@ console.log('%c[RoadWalk] BUILD v20260514 loaded OK', 'color:#16a34a;font-weight
     // → Misc Other (the catalog's other "Other" rows)
     ln_mark_other:     'pt_misc_other',
     ln_drain_other:    'pt_misc_other',
+
+    // The rest of the catalog has no row that names it, so it rides one of
+    // the grouped meta-rows in MAP_LAYERS. These '__' keys are never a pin's
+    // kind — they exist only as alias targets. Grouping follows the
+    // catalog's own geom/group headings.
+
+    // → Utilities (point Utilities + line Utilities)
+    pt_cb:             '__utilities',
+    pt_di:             '__utilities',
+    pt_dmh:            '__utilities',
+    pt_smh:            '__utilities',
+    pt_emh:            '__utilities',
+    pt_pb:             '__utilities',
+    pt_gg:             '__utilities',
+    pt_wg:             '__utilities',
+    pt_hyd:            '__utilities',
+    pt_transformer:    '__utilities',
+    ln_ug:             '__utilities',
+    ln_oh:             '__utilities',
+
+    // → Markings (point + line Markings, and the polygon Marking group)
+    pt_hc_marking:     '__markings',
+    pt_arrow:          '__markings',
+    pt_fire_lane:      '__markings',
+    pt_text:           '__markings',
+    ln_stop_bar:       '__markings',
+    ln_crosswalk:      '__markings',
+    ln_dycl:           '__markings',
+    ln_sycl:           '__markings',
+    ln_swel:           '__markings',
+    ln_hatching:       '__markings',
+    pg_hatching_area:  '__markings',
+
+    // → Site Features (the remaining point Misc items)
+    pt_monument:       '__site_features',
+    pt_light_pole:     '__site_features',
+    pt_delineator:     '__site_features',
+    pt_mailbox:        '__site_features',
+    pt_flagpole:       '__site_features',
+    pt_ada_ramp:       '__site_features',
+    pt_rock:           '__site_features',
+
+    // → Pavement Areas
+    pg_pavement_repair:'__pavement_areas',
+    pg_pavement_patch: '__pavement_areas',
+    pg_repair_area:    '__pavement_areas',
+    ln_pvmt_change:    '__pavement_areas',
+
+    // → Drainage (other) — the drainage kinds with no row of their own
+    ln_swale:          '__drainage_other',
+    pg_poor_drain:     '__drainage_other',
+    pg_rip_rap:        '__drainage_other',
+    pg_wash_out:       '__drainage_other',
+
+    // → Barriers & Fence
+    ln_barrier:        '__barriers',
+    ln_fence:          '__barriers',
+
+    // → Loops
+    ln_loops:          '__loops',
   };
 
   // A pin is "non-AECOM" if its Source says so, else if it's a pre-walk
@@ -31988,6 +32048,19 @@ console.log('%c[RoadWalk] BUILD v20260514 loaded OK', 'color:#16a34a;font-weight
     { label: 'Edge Drops',    kind: 'ln_edge_drop',     color: '#C85A2B', active: true },
     { label: 'Paved Edge Drops', kind: 'ln_paved_edge_drop', color: '#7A2B12', active: true },
     { label: 'Sidewalks',     kind: 'pg_sidewalk',      color: '#9CA3AF', active: true },
+    // Grouped rows for the rest of the feature catalog. The catalog defines
+    // ~70 kinds across point/line/polygon; most map onto no single existing
+    // row, and one row each would make this panel unusable. Each meta-kind
+    // below is reached only through LAYER_ALIAS — no pin carries it — and
+    // follows the catalog's own geom/group names so the panel reads the way
+    // the Add Feature menu does.
+    { label: 'Utilities',     kind: '__utilities',      color: '#06B6D4', active: true },
+    { label: 'Markings',      kind: '__markings',       color: '#EAB308', active: true },
+    { label: 'Site Features', kind: '__site_features',  color: '#C85A2B', active: true },
+    { label: 'Pavement Areas', kind: '__pavement_areas', color: '#9CA3AF', active: true },
+    { label: 'Drainage (other)', kind: '__drainage_other', color: '#2563A8', active: true },
+    { label: 'Barriers & Fence', kind: '__barriers',    color: '#64748B', active: true },
+    { label: 'Loops',         kind: '__loops',          color: '#8A5A2B', active: true },
     // QC overlay — Steven's reviewed Culverts SF KMZ linework. Loaded
     // lazily from data/culverts-sf-qc.geojson the first time the user
     // turns it on; lives outside SECTIONS so it isn't filtered by
