@@ -15113,13 +15113,42 @@ console.log('%c[RoadWalk] BUILD v20260514 loaded OK', 'color:#16a34a;font-weight
   // so editSectionData is published as a member of that literal — not here.
 
   // Layer-toggle aliases: a feature kind that follows another kind's
-  // visibility toggle (Curb & Gutter follows the Curb layer toggle).
-  // Layer-toggle aliases: a feature kind that follows another kind's
   // visibility toggle. Curb & Gutter (ln_cg) follows the Curb layer
   // (ln_curb); the line variant of "Other" (ln_misc_other) follows the
   // point variant (pt_misc_other) so both ride on the single Misc
   // Other toggle in the layers panel.
-  const LAYER_ALIAS = { ln_cg: 'ln_curb', ln_misc_other: 'pt_misc_other' };
+  //
+  // The panel's rows (MAP_LAYERS) are keyed to the older pre-walk bundle
+  // kinds — 'sign', 'culvert', 'guardrail'. Everything drawn in the field
+  // uses the feature catalog's kinds instead ('pt_sign', 'ln_culvert', …),
+  // and the visibility check is `layersVis[alias[kind] || kind] === false`,
+  // so an unaliased catalog kind looks up a key that was never written,
+  // reads undefined, and can never be hidden. Turning "Signs" or "Culverts"
+  // off left every field-drawn sign and culvert on the map. Each entry below
+  // folds a catalog kind onto the panel row that already names it.
+  const LAYER_ALIAS = {
+    ln_cg:             'ln_curb',
+    ln_misc_other:     'pt_misc_other',
+    // → Signs
+    pt_sign:           'sign',
+    // → Culverts
+    ln_culvert:        'culvert',
+    ln_box_culvert:    'culvert',
+    // → Guardrails / Ret. Walls
+    ln_guardrail:      'guardrail',
+    ln_retaining_wall: 'wall',
+    // → Gates
+    pt_man_gate:       'gate',
+    pt_swing_gate:     'gate',
+    // → Parking
+    ln_parking:        'parking',
+    pg_parking_area:   'parking',
+    // → Edge Drops (area variant rides the line toggle)
+    pg_edge_drop:      'ln_edge_drop',
+    // → Misc Other (the catalog's other "Other" rows)
+    ln_mark_other:     'pt_misc_other',
+    ln_drain_other:    'pt_misc_other',
+  };
 
   // A pin is "non-AECOM" if its Source says so, else if it's a pre-walk
   // bundle pin. Drives the single "Non-AECOM data" visibility toggle.
